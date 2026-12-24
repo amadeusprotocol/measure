@@ -1,5 +1,7 @@
 import sheet from '../MEASUREMENT.md?raw'
 
+const guest = Number(sheet.match(/Guest (\d+) · AMD Genoa SEV-SNP · SSH enabled · Unsigned registry/)[1])
+
 const snapshot = sheet.match(/^Snapshot: (\d{4}-\d\d-\d\d)/m)[1]
 const context_tokens = Number(sheet.match(/^Context tokens: (\d+)/m)[1])
 const size = Number(sheet.match(/^Bundle bytes: (\d+)/m)[1])
@@ -16,4 +18,4 @@ for (const line of sheet.split('\n')) {
     throw Error('Invalid registry row ' + line)
   entries.push({group,label,key,format,value})
 }
-export const registry = {snapshot, guest:1, ssh:true, signed:false, context_tokens, size, entries}
+export const registry = {snapshot, guest, ssh:true, signed:false, context_tokens, size, entries}

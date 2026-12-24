@@ -47,13 +47,13 @@ export default function Root(){
       <section className="hero">
         <div><b>AMD SEV-SNP · GENOA</b>
           <h1>TEE measurements</h1>
-          <p>Guest 1 <i>·</i> {registry.entries.length} reference values <i>·</i> {registry.snapshot}</p>
+          <p>Guest {registry.guest} <i>·</i> {registry.entries.length} reference values <i>·</i> {registry.snapshot}</p>
           <a href="/debug/pins.json" download><FileJson/>Debug pins</a>
           <a href={source+'#verification'}>Verification guide <ArrowUpRight/></a>
         </div>
         <Chip/>
       </section>
-      <aside><TriangleAlert/><strong>Debug guest</strong><span>SSH is enabled. The worker changed after launch. This unsigned snapshot is for testing only.</span></aside>
+      <aside><TriangleAlert/><strong>Debug guest</strong><span>SSH is enabled. The operator can read prompts and replace code. This unsigned snapshot is for testing only.</span></aside>
       <div className="search"><Search/>
         <input type="search" aria-label="Search measurements" placeholder="Search by name, hash or identifier" value={query} onChange={e=>setGlobalState({query:e.target.value})}/>
         {query && <button aria-label="Clear search" onClick={()=>setGlobalState({query:''})}><X/></button>}
@@ -64,6 +64,7 @@ export default function Root(){
         const Icon=icons[index]||Layers
         return rows.length>0 && <section className="sheet" key={group}>
           <h2><Icon/>{group}<span>{rows.length}</span></h2>
+          {group==="Runtime snapshot" && <p className="note">The worker changed after launch. This file digest is an operator observation outside the SNP launch measurement.</p>}
           {rows.map(entry=><Entry entry={entry} key={entry.key}/>)}
         </section>
       })}
