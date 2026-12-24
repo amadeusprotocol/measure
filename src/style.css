@@ -9,7 +9,7 @@ nav span,footer{color:var(--muted);font-weight:500}
 i{font-style:normal;color:#b0afc2;margin:0 4px}
 a,button{display:inline-flex;gap:7px;cursor:pointer;color:inherit;font:inherit;font-size:14px;letter-spacing:normal;font-weight:550;text-decoration:none;background:none;border:none;padding:0}
 svg:not(.chip){width:17px;height:17px;flex:none;stroke-width:1.8}
-nav a:first-of-type,footer a{margin-left:auto}
+nav a:first-of-type,footer a:last-child{margin-left:auto}
 .download{background:#211f36;color:white;padding:11px 15px;border-radius:9px;margin-left:14px}
 .download:hover{background:var(--purple);color:white}
 button:hover,a:hover,.hero a{color:var(--purple)}
@@ -70,3 +70,7 @@ small{display:inline-block;margin:0 0 0 8px}
 h2{padding:13px}
 footer,footer a,p{font-size:12px}
 }
+
+.model-link{color:var(--purple);font-size:12px;display:flex;width:fit-content;margin:7px 0;gap:4px}
+.model-link svg:not(.chip){height:14px;width:14px}
+.model-link:hover{text-decoration:underline}

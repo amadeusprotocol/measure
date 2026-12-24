@@ -1,5 +1,5 @@
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { createHash } from 'node:crypto'
+import { readFileSync, writeFileSync } from 'node:fs'
+import { createHash, verify } from 'node:crypto'
 import { build } from 'vite'
 import { createElement } from 'react'
 import { renderToString } from 'react-dom/server'
@@ -24,9 +24,28 @@ const pins = {
   boot:pin('boot','REPORT_ID'), chip:pin('chip'), tcb:pin('tcb','TCB'),
   vcek_key:pin('vcek_key'), image:pin('image'), worker:pin('worker'), components
 }
-mkdirSync('dist/debug',{recursive:true})
+
+const release = readFileSync('public/release.json')
+const signer = readFileSync('public/release.pub')
+function checkDigest(key, bytes) {
+  if (createHash('sha384').update(bytes).digest('hex') !== pin(key)) throw Error('Digest mismatch for '+key)
+}
+checkDigest('signer',signer)
+checkDigest('release',release)
+const publicKey = {key:Buffer.concat([Buffer.from('302a300506032b6570032100','hex'),signer]),type:'spki',format:'der'}
+if (!verify(null,release,publicKey,readFileSync('public/release.sig'))) throw Error('Invalid release signature')
+const manifest = JSON.parse(release)
+if (!manifest.policy.allowed_measurements.includes(pins.measurement) ||
+    manifest.context_each !== context_tokens || manifest.size !== size || manifest.model_sha384 !== pins.weights)
+  throw Error('Guest profile mismatch')
+for (const [key,value] of Object.entries(components))
+  if (manifest.components[key] !== value) throw Error('Model mismatch for '+key)
+for (const [label,value] of Object.entries(manifest.artifacts))
+  if (!entries.some(e=>e.label===label && e.value===value)) throw Error('Artifact mismatch for '+label)
+for (const e of entries.filter(e=>e.group==='Boot events'))
+  if (!manifest.policy.platform_tables[e.key]?.includes(e.value)) throw Error('Boot event mismatch for '+e.key)
 const json = data => JSON.stringify(data,null,2)+'\n'
-writeFileSync('dist/debug/pins.json',json(pins))
+writeFileSync('dist/pins.json',json(pins))
 writeFileSync('dist/registry.json',json(registry))
 const html = readFileSync('dist/index.html','utf8')
 const markup = renderToString(createElement(App))
