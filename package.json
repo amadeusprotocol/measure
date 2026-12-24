@@ -1,0 +1,22 @@
+{
+    "name": "measure",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "node prerender.mjs",
+        "dev": "vite",
+        "preview": "vite preview"
+    },
+    "dependencies": {
+        "@fontsource-variable/inter": "^5.3.2",
+        "@fontsource/ibm-plex-mono": "^5.3.2",
+        "deepmerge": "^4.3.1",
+        "lucide-react": "^1.96.0",
+        "react": "^18.3.1",
+        "react-dom": "^18.3.1"
+    },
+    "devDependencies": {
+        "@vitejs/plugin-react": "^5.2.0",
+        "vite": "^7.3.8"
+    }
+}
