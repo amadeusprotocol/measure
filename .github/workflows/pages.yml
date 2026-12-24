@@ -1,0 +1,15 @@
+name: Trigger Pages build
+on:
+  push:
+    branches: [main]
+permissions: {}
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Request a production build of main
+        env:
+          PAGES_DEPLOY_HOOK: ${{ secrets.PAGES_DEPLOY_HOOK }}
+        run: |
+          set -eo pipefail
+          curl --fail --silent --show-error --max-time 30 --request POST "$PAGES_DEPLOY_HOOK" | jq -e '.success == true'
