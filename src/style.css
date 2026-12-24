@@ -74,3 +74,4 @@ footer,footer a,p{font-size:12px}
 .model-link{color:var(--purple);flex:none;padding:4px}
 .model-link svg:not(.chip){height:14px;width:14px}
 .model-link:hover{text-decoration:underline}
+.note a{color:var(--purple)} .note span{font-family:"IBM Plex Mono",monospace}

@@ -64,6 +64,7 @@ export default function Root(){
         const Icon=icons[group]||Layers
         return rows.length>0 && <section className="sheet" key={group}>
           <h2><Icon/>{group}<span>{rows.length}</span></h2>
+          {group==='Official guest images' && <p className="note">Includes Cloud Hypervisor and boot files. <strong>Weights are separate.</strong> Attach <span>weights.raw</span> read-only or build it from the five model downloads. <a href="https://github.com/amadeusprotocol/measure/blob/main/DEPLOY.md">Setup guide <ArrowUpRight/></a></p>}
           {rows.map(entry=><Entry entry={entry} key={entry.key}/>)}
         </section>
       })}

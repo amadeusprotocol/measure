@@ -4,9 +4,11 @@
 
 ## Official guest images
 
+The all-in-one bundle includes Cloud Hypervisor and the boot files. **Weights are separate.** Attach weights.raw read-only or build it from the five model downloads. [Setup and pool configuration](DEPLOY.md)
+
 | Artifact | Key | Format | Value |
 |---|---|---|---|
-| [Qwen4 + Muse Abliterated - CPU TEE](https://github.com/amadeusprotocol/measure/releases/download/snp-dual-v1/ama-snp-dual-v1.tar) | `snp-dual-v1` | SHA-384 | `0ba6033e30d5a6731e78d598cc10dae316c2d87dc5c5bf1433784becf87881057e87ba7b10a515e5fbfcd7d588c043c0` |
+| [Qwen4 + Muse Abliterated - CPU TEE](https://github.com/amadeusprotocol/measure/releases/download/snp-dual-v2/ama-snp-dual-v2.tar) | `snp-dual-v2` | SHA-384 | `a69bb55737e5cfef7924918b48628fdf570fe7678568b656d908417895b610475d3a5325eb8a008805031647ab5edba3` |
 
 ## Boot files
 
