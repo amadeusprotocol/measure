@@ -23,8 +23,9 @@ async function copy(entry){
 function Entry({entry}){
   const active = globalState.copied === entry.key
   return <div className="entry" id={entry.key}>
-    <div className="name">{entry.label}{entry.download && <a className="model-link" href={entry.download} aria-label={'Download '+entry.label}><Download/>Download</a>}<small>{entry.format}</small></div>
-    <code>{entry.value}</code>
+    <div className="name"><span title={entry.label}>{entry.label}</span>{entry.download && <a className="model-link" href={entry.download} title={"Download "+entry.label} aria-label={'Download '+entry.label}><Download/></a>}</div>
+    <small>{entry.format}</small>
+    <code title={entry.value}>{entry.value}</code>
     <button className={active?'active':''} onClick={()=>copy(entry)} aria-label={'Copy '+entry.label} title="Copy value">
       {active ? <><span role="status">{globalState.error?'Select manually':'Copied'}</span><Check/></> : <Copy/>}
     </button>
