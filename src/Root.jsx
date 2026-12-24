@@ -45,15 +45,14 @@ export default function Root(){
     </nav></header>
     <main>
       <section className="hero">
-        <div><b>AMD SEV-SNP · GENOA</b>
-          <h1>TEE measurements</h1>
-          <p>Guest {registry.guest} <i>·</i> {registry.entries.length} reference values <i>·</i> {registry.snapshot}</p>
+        <div><b>AMADEUS REGISTRY</b>
+          <h1>Measurements &amp; hashes</h1>
+          <p>{registry.entries.length} reference values <i>·</i> {registry.snapshot} <i>·</i> Unsigned snapshot</p>
           <a href="/debug/pins.json" download><FileJson/>Debug pins</a>
           <a href={source+'#verification'}>Verification guide <ArrowUpRight/></a>
         </div>
         <Chip/>
       </section>
-      <aside><TriangleAlert/><strong>Debug guest</strong><span>SSH is enabled. The operator can read prompts and replace code. This unsigned snapshot is for testing only.</span></aside>
       <div className="search"><Search/>
         <input type="search" aria-label="Search measurements" placeholder="Search by name, hash or identifier" value={query} onChange={e=>setGlobalState({query:e.target.value})}/>
         {query && <button aria-label="Clear search" onClick={()=>setGlobalState({query:''})}><X/></button>}
@@ -64,6 +63,7 @@ export default function Root(){
         const Icon=icons[index]||Layers
         return rows.length>0 && <section className="sheet" key={group}>
           <h2><Icon/>{group}<span>{rows.length}</span></h2>
+          {group==="Guest identity" && <aside><TriangleAlert/><strong>Guest {registry.guest} · AMD SEV-SNP · Genoa</strong><span>Debug guest with SSH enabled. The operator can read prompts and replace code.</span></aside>}
           {group==="Runtime snapshot" && <p className="note">The worker changed after launch. This file digest is an operator observation outside the SNP launch measurement.</p>}
           {rows.map(entry=><Entry entry={entry} key={entry.key}/>)}
         </section>
