@@ -6,7 +6,7 @@
 
 | Artifact | Key | Format | Value |
 |---|---|---|---|
-| [Qwen4 + Muse · SNP v1](https://github.com/amadeusprotocol/measure/releases/download/snp-dual-v1/ama-snp-dual-v1.tar) | `snp-dual-v1` | SHA-384 | `0ba6033e30d5a6731e78d598cc10dae316c2d87dc5c5bf1433784becf87881057e87ba7b10a515e5fbfcd7d588c043c0` |
+| [Qwen4 + Muse Abliterated - CPU TEE](https://github.com/amadeusprotocol/measure/releases/download/snp-dual-v1/ama-snp-dual-v1.tar) | `snp-dual-v1` | SHA-384 | `0ba6033e30d5a6731e78d598cc10dae316c2d87dc5c5bf1433784becf87881057e87ba7b10a515e5fbfcd7d588c043c0` |
 
 ## Boot files
 
