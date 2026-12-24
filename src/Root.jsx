@@ -1,5 +1,5 @@
 import {useState} from 'react'
-import {ArrowUpRight, FileJson, Cpu, Boxes, Fingerprint, Layers, Workflow, Copy, Search, X, Check, Download} from 'lucide-react'
+import {ArrowUpRight, BookOpen, Cpu, Boxes, Layers, Copy, Search, X, Check, Download} from 'lucide-react'
 import {globalState, setGlobalState, wireUpGlobalState} from './state'
 import {registry} from './registry'
 import Chip from './Chip'
@@ -7,7 +7,7 @@ export {registry}
 
 const source = 'https://github.com/amadeusprotocol/measure/blob/main/MEASUREMENT.md'
 const groups = [...new Set(registry.entries.map(e=>e.group))]
-const icons = [Cpu,Boxes,Fingerprint,Layers,Workflow]
+const icons = {'Official guest images':Layers,'Boot files':Cpu,Models:Boxes}
 let feedback
 async function copy(entry){
   try {
@@ -48,8 +48,8 @@ export default function Root(){
       <section className="hero">
         <div><b>AMADEUS REGISTRY</b>
           <h1>Measurements &amp; hashes</h1>
-          <p>{registry.entries.length} reference values <i>·</i> {registry.snapshot} <i>·</i> Production</p>
-          <a href="/pins.json" download><FileJson/>Client pins</a>
+          <p>{registry.entries.length} reference values</p>
+          <a href="https://github.com/amadeusprotocol/measure/blob/main/DEPLOY.md"><BookOpen/>Deploy a guest</a>
           <a href={source+'#verification'}>Verification guide <ArrowUpRight/></a>
         </div>
         <Chip/>
@@ -59,12 +59,11 @@ export default function Root(){
         {query && <button aria-label="Clear search" onClick={()=>setGlobalState({query:''})}><X/></button>}
       </div>
       <div className="tabs">{['All',...groups].map(name=><button key={name} aria-pressed={name===category} onClick={()=>setGlobalState({category:name})}>{name}</button>)}</div>
-      {groups.map((group,index)=>{
+      {groups.map(group=>{
         const rows=visible.filter(e=>e.group===group)
-        const Icon=icons[index]||Layers
+        const Icon=icons[group]||Layers
         return rows.length>0 && <section className="sheet" key={group}>
           <h2><Icon/>{group}<span>{rows.length}</span></h2>
-          {group==="Guest identity" && <p className="note">Guest {registry.guest} · AMD SEV-SNP · Genoa · SSH disabled</p>}
           {rows.map(entry=><Entry entry={entry} key={entry.key}/>)}
         </section>
       })}
