@@ -1,4 +1,4 @@
-# Run the Qwen4 + Muse SNP v1 image
+# Run the Qwen4 + Muse SNP v3 image
 
 This is the AMA-operated release. Anyone with compatible hardware can boot it and check its hashes. **Serving requests requires AMA owner provisioning.** The image contains the public owner certificate and a fixed pool profile, including the AMA payout address. It cannot enroll an independent operator or redirect earnings. Arrange provisioning with AMA before allocating hardware. Never share a private key.
 
@@ -13,14 +13,14 @@ Use AMD Genoa x86-64 Linux with SNP enabled in firmware and KVM, /dev/kvm and /d
 Get the expected archive SHA-384 from a trusted revision of [MEASUREMENT.md](MEASUREMENT.md). Compare it before extraction.
 
 ```sh
-curl -fLO https://github.com/amadeusprotocol/measure/releases/download/snp-dual-v2/ama-snp-dual-v2.tar
-sha384sum ama-snp-dual-v2.tar
+curl -fLO https://github.com/amadeusprotocol/measure/releases/download/snp-dual-v3/ama-snp-dual-v3.tar
+sha384sum ama-snp-dual-v3.tar
 ```
 
 After checking the digest, extract the archive into a trusted directory. Prevent other users from modifying the bundle before launch.
 
 ```sh
-tar xf ama-snp-dual-v2.tar
+tar xf ama-snp-dual-v3.tar
 cd ama-snp
 ./verify.sh
 ```
@@ -50,3 +50,10 @@ The owner needs a private route to 10.89.4.10 port 8443 to verify AMD SNP, Oak e
 Authenticate the [manifest](public/release.json) and [signature](public/release.sig) with a release public key pinned independently of the download. The Ed25519 public key is 32 raw bytes. Compare the live SNP launch measurement to `policy.allowed_measurements`, **not** the tar file hash.
 
 A verifier must check fresh evidence bound to its own AMA channel transcript, validate AMD's Genoa certificate chain, revocation status, SNP signature and release policy, and compare the reported bundle to `model_sha384`. The expected REPORT_DATA is SHA-384 over `ama-session/v3`, a zero byte, the 48-byte transcript hash, the four load bytes and the binary bundle digest, padded with 16 zero bytes. Reject stale reports and mismatches. Do not send prompts on an unverified connection.
+
+
+## Pool reporting
+
+The worker reports slot occupancy and token totals for Qwen and Muse on slot changes and every 15 seconds. A compatible pool negotiates `usage-v1` per connection and sets its own prices.
+
+Pool operators can download [pool.json](https://measure.ama.one/pool.json) for this release. Verify the signed manifest with your independently pinned release key. Match `measurement` to the allowed SNP measurement and `weights` to `model_sha384` before installing the file at the pool's `AMA_TEE_PINS` path. This pins the release across machines and reboots.

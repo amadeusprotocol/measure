@@ -24,6 +24,15 @@ if (createHash('sha384').update(signer).digest('hex') !== expected) throw Error(
 const publicKey = {key:Buffer.concat([Buffer.from('302a300506032b6570032100','hex'),signer]),type:'spki',format:'der'}
 if (!verify(null,release,publicKey,readFileSync('public/release.sig'))) throw Error('Invalid release signature')
 const manifest = JSON.parse(release)
+const pool = JSON.parse(readFileSync('public/pool.json'))
+const snapshot = JSON.parse(readFileSync('public/pins.json'))
+if (Object.keys(pool).sort().join(',') !== 'measurement,weights'
+    || pool.measurement !== manifest.policy.allowed_measurements[0]
+    || pool.weights !== manifest.model_sha384
+    || snapshot.measurement !== pool.measurement || snapshot.weights !== pool.weights
+    || snapshot.image !== manifest.artifacts['initrd.gz']
+    || snapshot.worker !== manifest.artifacts['root/ama-worker'])
+  throw Error('Pool or client pins differ from the signed release')
 if (bundle.digest('hex') !== manifest.model_sha384) throw Error('Model bundle mismatch')
 for (const key of models)
   if (manifest.components[key] !== pin(key)) throw Error('Model mismatch for '+key)

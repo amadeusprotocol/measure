@@ -1,8 +1,8 @@
 {
   "artifacts": {
     "cmdline": "bbadfa47019e7c8f8781b0a2181dc829b15471b8ea1f67bfb7b5bb76a642f3fd423587f5127ac5f4b2e7e0a5d61d9a34",
-    "initrd.gz": "77d29a226ce70d9b58985aad00bc91b1b3be485b0e57dc55f52a74d5824e2590f8913d78dec89bdc5d8ea3efcc8ded84",
-    "root/ama-worker": "c9413579980c4cb1666075ee6caa9a2b300ea4259f7a201c6b72026d226c0644e3a39efaac2f92f7e327e4843440f2e7",
+    "initrd.gz": "da6bd98cb45ca24665d33fe37d7cee98136a2efc5210ce5386f278bd6ca7b67e8902dea77c3367d04240ed9ba653140a",
+    "root/ama-worker": "c8c0b0a689d8d392bbbdd59b178c36ecb546acc5b336c75430bea507b5e197bcbb580c52367306a91e55c22746d4b487",
     "root/gateway": "2a65ce623fa91959c222de434d0be8e1ac60cd761ca817cbf102a909c2fd718f051d1ac56ff91b2a512c5783929628aa",
     "root/lib/adaptive.so": "5f35b4f44251c3301d7d06063ed52300abac1eea502e66df97b9ceb6a7c39c0d272e9cebbfac6b27e58ad51888c2087a",
     "root/lib/libggml-cpu-zen4.so": "d1eaf47286f3b97079b627f09b74b4002cece929e54d5b6568b20d6a1032d1cb3bf7b8ca6101f2697d9e157161646bc3",
@@ -28,7 +28,7 @@
       25
     ],
     "allowed_measurements": [
-      "a7ee350825a822976160b71088e822f6291ce1cd8dfa312e95573099eadce919e6eb9c7c4a00cbff2d63dbd72dd21fa1"
+      "d265fcd979c1db3ebe5ea42943a5c42b38d377ff2ab71e12b4d80f9629cee58728b803f737f6e2c1da60374552da51cf"
     ],
     "guest_policy": {
       "forbid": [
@@ -53,7 +53,7 @@
         "68201a8bae6a94da899f5e950a771660f4e1e2e0293adfb951f80048817cf81b"
       ],
       "allowed_initrd_digests": [
-        "1faed1c180f3cfb1fdb15208151197b80a90d8ab87894d9bcdf0a5843069bef4"
+        "11ae4bbcb77e5acfcc03679eb2d838507b6ad8db64b8a6bdf45a23b807fdd2d1"
       ],
       "allowed_kernel_cmdlines": [
         "rdinit=/init console=hvc0 panic=-1 sev_guest.vmpck_id=1 loglevel=5"

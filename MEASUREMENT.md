@@ -8,7 +8,7 @@ The all-in-one bundle includes Cloud Hypervisor and the boot files. **Weights ar
 
 | Artifact | Key | Format | Value |
 |---|---|---|---|
-| [Qwen4 + Muse Abliterated - CPU TEE](https://github.com/amadeusprotocol/measure/releases/download/snp-dual-v2/ama-snp-dual-v2.tar) | `snp-dual-v2` | SHA-384 | `a69bb55737e5cfef7924918b48628fdf570fe7678568b656d908417895b610475d3a5325eb8a008805031647ab5edba3` |
+| [Qwen4 + Muse Abliterated - CPU TEE](https://github.com/amadeusprotocol/measure/releases/download/snp-dual-v3/ama-snp-dual-v3.tar) | `snp-dual-v3` | SHA-384 | `2d60096823748046819628dcd939435a630b92b9d4ef106866bd668f57d267db36cd9c87f690acb6af8c5b7687661c5c` |
 
 ## Boot files
 
